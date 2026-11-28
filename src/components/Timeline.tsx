@@ -54,7 +54,7 @@ export const Timeline: React.FC = () => {
         Acquerello autentico della Cerimonia nel Giardino
         Con le stesse dimensioni, proporzioni e sfocato rettangolare morbido ai bordi della facciata
       */}
-      <div className="mb-5 sm:mb-6 max-w-2xl mx-auto text-center px-2">
+      <div className="mb-10 sm:mb-12 max-w-2xl mx-auto text-center px-2">
         <div className="relative inline-block w-full">
           <img
             src="./images/cerimonia_giardino_sfumato.png?v=3"
