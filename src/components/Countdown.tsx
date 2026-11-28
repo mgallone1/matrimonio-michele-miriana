@@ -161,9 +161,9 @@ export const Countdown: React.FC = () => {
       </div>
 
       {/* Fiore scuro in basso a destra sotto Aggiungi al Calendario */}
-      <div className="-mr-4 mt-4 sm:mt-6 flex justify-end pointer-events-none select-none">
+      <div className="mt-4 sm:mt-6 flex justify-end pointer-events-none select-none">
         <img
-          src="./images/fiore_destra_scuro.png"
+          src="./images/fiore_destra_scuro.png?v=2"
           alt="Fiore borgogna e foglie ad acquerello"
           className="w-[8.5rem] sm:w-[10.5rem] md:w-[12rem] h-auto object-contain"
           loading="lazy"
