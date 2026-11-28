@@ -109,9 +109,19 @@ export const Timeline: React.FC = () => {
                 <div className="hidden sm:block sm:w-1/2 px-8" />
 
                 {/* Nodo tipografico centrale Salvia & Burgundy */}
-                <div className="absolute left-6 sm:left-1/2 -translate-x-1/2 z-10 w-9 h-9 rounded-full bg-white border border-champagne shadow-sm flex items-center justify-center">
-                  <span className="w-2.5 h-2.5 rounded-full bg-burgundy" />
-                </div>
+                {step.title.includes('Rito Civile') ? (
+                  <div className="absolute left-6 sm:left-1/2 -translate-x-1/2 z-10 w-10 h-10 rounded-full bg-white border border-champagne shadow-sm flex items-center justify-center p-1">
+                    <img
+                      src="./images/anelli_rito.png"
+                      alt="Fedi nuziali"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                ) : (
+                  <div className="absolute left-6 sm:left-1/2 -translate-x-1/2 z-10 w-9 h-9 rounded-full bg-white border border-champagne shadow-sm flex items-center justify-center">
+                    <span className="w-2.5 h-2.5 rounded-full bg-burgundy" />
+                  </div>
+                )}
 
                 <div
                   className={`w-full sm:w-1/2 pl-14 sm:pl-0 ${
