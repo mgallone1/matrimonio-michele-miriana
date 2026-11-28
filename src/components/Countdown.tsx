@@ -88,8 +88,18 @@ export const Countdown: React.FC = () => {
   ];
 
   return (
-    <section className="py-14 px-4 max-w-4xl mx-auto text-center" aria-label="Conto alla rovescia al matrimonio">
-      <div className="py-6 relative overflow-hidden">
+    <section className="pt-2 sm:pt-4 pb-12 px-4 max-w-4xl mx-auto text-center" aria-label="Conto alla rovescia al matrimonio">
+      {/* Divisorio floreale tra Scopri il Programma e Il Conto alla Rovescia */}
+      <div className="max-w-2xl mx-auto mb-6 sm:mb-8 px-2 pointer-events-none select-none">
+        <img
+          src="./images/rose_divisorio.png"
+          alt="Decorazione floreale di rose e peonie ad acquerello"
+          className="w-full h-auto object-contain mx-auto"
+          loading="lazy"
+        />
+      </div>
+
+      <div className="py-2 relative overflow-hidden">
         <p className="font-sans text-xs uppercase tracking-[0.35em] text-sage font-medium mb-3">
           Il Conto alla Rovescia
         </p>

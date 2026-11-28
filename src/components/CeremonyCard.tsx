@@ -3,7 +3,7 @@ import { Clock, MapPin } from 'lucide-react';
 
 export const CeremonyCard: React.FC = () => {
   return (
-    <section id="cerimonia" className="pt-2 pb-10 sm:pb-14 px-4 max-w-4xl mx-auto scroll-mt-6 bg-white">
+    <section id="cerimonia" className="pt-2 pb-4 sm:pb-6 px-4 max-w-4xl mx-auto scroll-mt-6 bg-white">
       {/* 
         Acquerello autentico della Cappella storica con gli sposi 
         Sfumato con effetto delicato ai bordi senza stacchi netti o riquadri
