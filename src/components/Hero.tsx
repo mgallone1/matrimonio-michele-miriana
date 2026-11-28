@@ -9,7 +9,7 @@ export const Hero: React.FC = () => {
         - Il ramo di foglie a sinistra si estende organicamente finendo poco oltre la 'P' di Partecipazione
         - Dimensioni calibrate: w-[355px] sm:w-[480px] md:w-[600px] lg:w-[700px]
       */}
-      <div className="absolute top-0 right-0 w-[355px] sm:w-[480px] md:w-[600px] lg:w-[700px] pointer-events-none select-none z-0">
+      <div className="absolute top-0 right-0 w-[22.1875rem] sm:w-[480px] md:w-[600px] lg:w-[700px] pointer-events-none select-none z-0">
         <img
           src="./images/corner_floreale_top_right.png?v=2"
           alt="Angolo floreale di dalie ad acquerello esteso dall'angolo"

@@ -53,7 +53,7 @@ export const CeremonyCard: React.FC = () => {
                     <Clock className="w-5 h-5 text-burgundy" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[11px] sm:text-xs uppercase tracking-wider text-sage font-medium font-sans block mb-1">
+                    <span className="text-[0.6875rem] sm:text-xs uppercase tracking-wider text-sage font-medium font-sans block mb-1">
                       Orario d'Inizio
                     </span>
                     <strong className="font-serif text-xl sm:text-2xl md:text-3xl text-[#1a1a1a] block font-medium leading-snug">
@@ -73,7 +73,7 @@ export const CeremonyCard: React.FC = () => {
                       <MapPin className="w-5 h-5 text-sage" />
                     </div>
                     <div className="min-w-0">
-                      <span className="text-[11px] sm:text-xs uppercase tracking-wider text-sage font-medium font-sans block mb-1">
+                      <span className="text-[0.6875rem] sm:text-xs uppercase tracking-wider text-sage font-medium font-sans block mb-1">
                         Location
                       </span>
                       <strong className="font-serif text-xl sm:text-2xl md:text-3xl text-[#1a1a1a] block font-medium leading-snug">
@@ -88,11 +88,11 @@ export const CeremonyCard: React.FC = () => {
               </div>
 
               {/* Parte Destra (35%): Composizione floreale verticale a trasparenza pura 100% */}
-              <div className="w-[100px] sm:w-36 md:w-44 shrink-0 flex justify-end items-center pointer-events-none select-none z-10 pl-1">
+              <div className="w-[6.25rem] sm:w-36 md:w-44 shrink-0 flex justify-end items-center pointer-events-none select-none z-10 pl-1">
                 <img
                   src="./images/composizione_floreale_verticale.png?v=2"
                   alt="Composizione botanica ad acquerello con peonie e boccioli"
-                  className="w-full h-auto max-h-[220px] sm:max-h-[290px] object-contain"
+                  className="w-full h-auto max-h-[13.75rem] sm:max-h-[290px] object-contain"
                   loading="lazy"
                 />
               </div>

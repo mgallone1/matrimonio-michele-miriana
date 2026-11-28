@@ -95,7 +95,7 @@ export const Countdown: React.FC = () => {
                 <span className="font-serif text-2xl sm:text-4xl md:text-5xl font-light text-burgundy tracking-tight leading-none">
                   {String(item.value).padStart(2, '0')}
                 </span>
-                <span className="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-sage font-sans mt-1.5 font-medium">
+                <span className="text-[0.625rem] sm:text-xs uppercase tracking-[0.18em] text-sage font-sans mt-1.5 font-medium">
                   {item.label}
                 </span>
               </div>

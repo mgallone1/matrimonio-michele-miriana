@@ -6,6 +6,18 @@
   html {
     -webkit-tap-highlight-color: transparent;
   }
+
+  @media (max-width: 439px) {
+    html {
+      /* Scala proporzionale fluida rispetto a iPhone 16 Pro Max (440px):
+         mantiene identici a-capo e proporzioni su iPhone 14 (390px) e schermi più piccoli */
+      font-size: clamp(11.5px, 3.63636vw, 16px);
+    }
+
+    input, select, textarea {
+      font-size: 16px;
+    }
+  }
   
   body {
     background-color: #FFFFFF; /* BIANCO PURO E LIMPIDO */
