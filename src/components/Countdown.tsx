@@ -8,7 +8,7 @@ interface TimeLeft {
 }
 
 export const Countdown: React.FC = () => {
-  const targetDate = new Date('2027-07-02T16:30:00+02:00').getTime();
+  const targetDate = new Date('2027-07-02T00:00:00+02:00').getTime();
 
   const calculateTimeLeft = (): TimeLeft => {
     const difference = targetDate - new Date().getTime();
@@ -67,6 +67,19 @@ export const Countdown: React.FC = () => {
     'Rito civile e ricevimento a Tenuta Tana di Volpe, Albanella (SA).'
   )}&location=${encodeURIComponent('Tenuta Tana di Volpe, Albanella SA')}`;
 
+  const handleAddToCalendar = () => {
+    const ua = navigator.userAgent || '';
+    const isAppleDevice =
+      /iPhone|iPad|iPod|Macintosh/i.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    if (isAppleDevice) {
+      downloadIcs();
+    } else {
+      window.open(googleCalendarUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
+
   const timeUnits = [
     { label: 'giorni', value: timeLeft.days },
     { label: 'ore', value: timeLeft.hours },
@@ -81,18 +94,18 @@ export const Countdown: React.FC = () => {
           Il Conto alla Rovescia
         </p>
 
-        <h3 className="font-serif text-2xl sm:text-3xl text-espresso font-normal mb-8">
-          Venerdì, <span className="font-medium text-rose-mauve">2 Luglio 2027</span> • Ore 16:30
+        <h3 className="font-serif text-3xl sm:text-4xl text-espresso font-normal mb-8">
+          Venerdì, <span className="italic font-medium text-burgundy">2 Luglio 2027</span>
         </h3>
 
         {/* 
           Countdown su UNA SOLA RIGA continua, fluido, senza riquadri rigidi
         */}
-        <div className="max-w-xl mx-auto py-5 px-4 sm:px-8 mb-8 flex items-center justify-center gap-2 sm:gap-6 border-y border-champagne/40">
+        <div className="max-w-xl mx-auto py-5 px-4 sm:px-8 mb-8 flex items-center justify-center gap-3 sm:gap-7 border-y border-champagne/40">
           {timeUnits.map((item, idx) => (
             <React.Fragment key={item.label}>
               <div className="flex flex-col items-center">
-                <span className="font-serif text-2xl sm:text-4xl md:text-5xl font-light text-burgundy tracking-tight leading-none">
+                <span className="font-serif text-4xl sm:text-5xl md:text-6xl font-light text-burgundy tracking-tight leading-none">
                   {String(item.value).padStart(2, '0')}
                 </span>
                 <span className="text-[0.625rem] sm:text-xs uppercase tracking-[0.18em] text-sage font-sans mt-1.5 font-medium">
@@ -108,22 +121,14 @@ export const Countdown: React.FC = () => {
           ))}
         </div>
 
-        {/* Pulsanti Aggiungi al Calendario */}
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={googleCalendarUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary text-xs uppercase tracking-wider py-2.5 px-5"
-          >
-            Aggiungi a Google Calendar
-          </a>
+        {/* Pulsante unico Aggiungi al Calendario adattivo per dispositivo */}
+        <div className="flex items-center justify-center">
           <button
             type="button"
-            onClick={downloadIcs}
-            className="btn-secondary text-xs uppercase tracking-wider py-2.5 px-5"
+            onClick={handleAddToCalendar}
+            className="btn-secondary text-xs uppercase tracking-wider py-2.5 px-6"
           >
-            Scarica per Apple / iCal (.ics)
+            Aggiungi al Calendario
           </button>
         </div>
       </div>
