@@ -8,10 +8,27 @@ interface TimeLeft {
 }
 
 export const Countdown: React.FC = () => {
-  const targetDate = new Date('2027-07-02T00:00:00+02:00').getTime();
+  // Ora locale italiana (Europe/Rome) per adattarsi automaticamente sia all'ora solare (CET) che all'ora legale (CEST)
+  const targetWallClockMs = Date.UTC(2027, 6, 2, 0, 0, 0);
+
+  const getRomeWallClockMs = (date: Date): number => {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Europe/Rome',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    }).formatToParts(date);
+    const get = (type: string) => Number(parts.find((p) => p.type === type)?.value || 0);
+    const hour = get('hour') === 24 ? 0 : get('hour');
+    return Date.UTC(get('year'), get('month') - 1, get('day'), hour, get('minute'), get('second'));
+  };
 
   const calculateTimeLeft = (): TimeLeft => {
-    const difference = targetDate - new Date().getTime();
+    const difference = targetWallClockMs - getRomeWallClockMs(new Date());
     if (difference <= 0) {
       return { days: 0, hours: 0, minutes: 0, seconds: 0 };
     }
@@ -88,7 +105,7 @@ export const Countdown: React.FC = () => {
   ];
 
   return (
-    <section className="pt-2 sm:pt-4 pb-12 px-4 max-w-4xl mx-auto text-center relative" aria-label="Conto alla rovescia al matrimonio">
+    <section className="pt-2 sm:pt-4 pb-2 sm:pb-4 px-4 max-w-4xl mx-auto text-center relative" aria-label="Conto alla rovescia al matrimonio">
       {/* Fiore acquerello a sinistra tra Scopri il Programma e Il Conto alla Rovescia */}
       <div className="mb-2 sm:mb-4 flex justify-start pointer-events-none select-none">
         <img
@@ -141,6 +158,16 @@ export const Countdown: React.FC = () => {
             Aggiungi al Calendario
           </button>
         </div>
+      </div>
+
+      {/* Fiore scuro in basso a destra sotto Aggiungi al Calendario */}
+      <div className="-mr-4 mt-4 sm:mt-6 flex justify-end pointer-events-none select-none">
+        <img
+          src="./images/fiore_destra_scuro.png"
+          alt="Fiore borgogna e foglie ad acquerello"
+          className="w-[8.5rem] sm:w-[10.5rem] md:w-[12rem] h-auto object-contain"
+          loading="lazy"
+        />
       </div>
     </section>
   );

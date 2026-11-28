@@ -49,7 +49,7 @@ export const Timeline: React.FC = () => {
   ];
 
   return (
-    <section id="timeline" className="pt-4 sm:pt-6 pb-10 sm:pb-12 px-4 max-w-4xl mx-auto scroll-mt-10 bg-white">
+    <section id="timeline" className="pt-10 sm:pt-14 pb-10 sm:pb-12 px-4 max-w-4xl mx-auto scroll-mt-10 bg-white">
       {/* 
         Acquerello autentico della Cerimonia nel Giardino
         Con le stesse dimensioni, proporzioni e sfocato rettangolare morbido ai bordi della facciata
