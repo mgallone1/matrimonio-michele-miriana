@@ -90,9 +90,9 @@ export const Countdown: React.FC = () => {
   return (
     <section className="pt-2 sm:pt-4 pb-12 px-4 max-w-4xl mx-auto text-center relative" aria-label="Conto alla rovescia al matrimonio">
       {/* Fiore acquerello a sinistra tra Scopri il Programma e Il Conto alla Rovescia */}
-      <div className="-mx-4 mb-2 sm:mb-4 flex justify-start pointer-events-none select-none">
+      <div className="mb-2 sm:mb-4 flex justify-start pointer-events-none select-none">
         <img
-          src="./images/fiore_sinistra.png"
+          src="./images/fiore_sinistra.png?v=2"
           alt="Peonia rosa e foglie ad acquerello"
           className="w-[8.5rem] sm:w-[10.5rem] md:w-[12rem] h-auto object-contain"
           loading="lazy"
