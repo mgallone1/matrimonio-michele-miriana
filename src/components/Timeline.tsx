@@ -66,10 +66,10 @@ export const Timeline: React.FC = () => {
       </div>
 
       <div className="text-center mb-12">
-        <p className="font-sans text-xs uppercase tracking-[0.35em] text-sage font-medium mb-3">
+        <p className="font-sans text-xs uppercase tracking-[0.35em] text-burgundy font-medium mb-3">
           I Momenti della Giornata
         </p>
-        <h2 className="font-serif text-3xl sm:text-5xl text-[#1a1a1a] font-normal">
+        <h2 className="font-serif italic text-3xl sm:text-5xl text-[#1a1a1a] font-normal">
           Il Programma delle Nozze
         </h2>
       </div>
