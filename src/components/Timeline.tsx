@@ -57,7 +57,7 @@ export const Timeline: React.FC = () => {
       <div className="mb-5 sm:mb-6 max-w-2xl mx-auto text-center px-2">
         <div className="relative inline-block w-full">
           <img
-            src="./images/cerimonia_giardino_sfumato.png?v=2"
+            src="./images/cerimonia_giardino_sfumato.png?v=3"
             alt="Rito civile ad acquerello tra gli alberi di Tenuta Tana di Volpe"
             className="w-full h-auto max-h-[23.75rem] object-contain mx-auto filter contrast-[1.03]"
             loading="lazy"
