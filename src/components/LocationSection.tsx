@@ -34,7 +34,6 @@ export const LocationSection: React.FC = () => {
 
   const fullAddress = 'Via Provinciale, 19, 84044 Matinella di Albanella SA';
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Via Provinciale, 19, Matinella, 84044 Albanella SA')}`;
-  const appleMapsUrl = `https://maps.apple.com/?q=${encodeURIComponent('Via Provinciale, 19, Matinella, 84044 Albanella SA')}`;
 
   return (
     <section id="location" className="py-12 sm:py-16 px-4 max-w-5xl mx-auto scroll-mt-8 bg-white">
@@ -128,7 +127,7 @@ export const LocationSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Pulsanti compatti su una riga con icone Maps chiare */}
+          {/* Pulsante Google Maps */}
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={googleMapsUrl}
@@ -139,17 +138,6 @@ export const LocationSection: React.FC = () => {
               <Navigation className="w-3.5 h-3.5 text-white shrink-0" />
               <span>Google Maps</span>
               <ExternalLink className="w-3 h-3 shrink-0 opacity-80" />
-            </a>
-
-            <a
-              href={appleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary text-xs py-2 px-4 inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
-            >
-              <MapPin className="w-3.5 h-3.5 text-sage shrink-0" />
-              <span>Apple Maps</span>
-              <ExternalLink className="w-3 h-3 shrink-0 opacity-60" />
             </a>
           </div>
         </div>
