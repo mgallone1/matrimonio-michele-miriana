@@ -332,7 +332,7 @@ export const RsvpForm: React.FC = () => {
                             <span className="font-medium text-espresso text-sm font-serif">
                               {comp.isChild ? `Bambino ${idx + 1}` : `Accompagnatore Adulto ${idx + 1}`}
                             </span>
-                            <span className="text-[10px] uppercase tracking-wider text-sage font-medium font-sans">
+                            <span className="text-[0.625rem] uppercase tracking-wider text-sage font-medium font-sans">
                               {comp.isChild ? 'Menù Baby' : 'Ospite'}
                             </span>
                           </div>

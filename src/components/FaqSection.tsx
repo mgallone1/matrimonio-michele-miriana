@@ -134,12 +134,12 @@ export const FaqSection: React.FC = () => {
                   {acc.name}
                 </strong>
                 <span className="text-sage block mt-0.5 font-sans">{acc.zone}</span>
-                <span className="text-[#666666] block mt-1 font-sans text-[11px]">{acc.note}</span>
+                <span className="text-[#666666] block mt-1 font-sans text-[0.6875rem]">{acc.note}</span>
               </div>
             ))}
           </div>
 
-          <p className="text-[11px] text-[#666666] font-sans pt-2 border-t border-champagne/40">
+          <p className="text-[0.6875rem] text-[#666666] font-sans pt-2 border-t border-champagne/40">
             Per suggerimenti personalizzati o supporto con le prenotazioni, scriveteci nel modulo RSVP.
           </p>
         </div>

@@ -28,7 +28,7 @@ export const Hero: React.FC = () => {
           <img
             src="./images/cappella_acquerello_sposi_v2.png"
             alt="Tenuta Tana di Volpe Acquerello con gli Sposi"
-            className="w-full h-full object-contain max-h-[460px] opacity-[0.20] filter contrast-[1.05]"
+            className="w-full h-full object-contain max-h-[28.75rem] opacity-[0.20] filter contrast-[1.05]"
             loading="eager"
           />
         </picture>

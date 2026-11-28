@@ -155,13 +155,13 @@ export const LocationSection: React.FC = () => {
         </div>
 
         {/* Mappa Google Maps integrata con angoli arrotondati morbidi */}
-        <div className="rounded-3xl overflow-hidden bg-white min-h-[320px] relative shadow-sm">
+        <div className="rounded-3xl overflow-hidden bg-white min-h-[20rem] relative shadow-sm">
           <iframe
             title="Mappa Posizione Esatta: Via Provinciale 19, Matinella di Albanella"
             src="https://maps.google.com/maps?q=Via%20Provinciale%2C%2019%2C%20Matinella%2C%2084044%20Albanella%20SA&t=&z=16&ie=UTF8&iwloc=&output=embed"
             width="100%"
             height="100%"
-            className="w-full h-full min-h-[340px] border-0"
+            className="w-full h-full min-h-[21.25rem] border-0"
             allowFullScreen={false}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

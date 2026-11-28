@@ -59,7 +59,7 @@ export const Timeline: React.FC = () => {
           <img
             src="./images/cerimonia_giardino_sfumato.png?v=2"
             alt="Rito civile ad acquerello tra gli alberi di Tenuta Tana di Volpe"
-            className="w-full h-auto max-h-[380px] object-contain mx-auto filter contrast-[1.03]"
+            className="w-full h-auto max-h-[23.75rem] object-contain mx-auto filter contrast-[1.03]"
             loading="lazy"
           />
         </div>
@@ -148,7 +148,7 @@ export const Timeline: React.FC = () => {
           <img
             src="./images/cena_luci_sfumato.png?v=5"
             alt="Cena nuziale e festeggiamenti sotto i filari di luci a Tenuta Tana di Volpe"
-            className="w-full h-auto max-h-[380px] object-contain mx-auto filter contrast-[1.03]"
+            className="w-full h-auto max-h-[23.75rem] object-contain mx-auto filter contrast-[1.03]"
             loading="lazy"
           />
         </div>

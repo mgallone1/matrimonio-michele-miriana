@@ -63,10 +63,10 @@ export const GiftSection: React.FC = () => {
         {/* Box IBAN essenziale senza riquadri pesanti */}
         <div className="py-6 max-w-xl mx-auto text-left border-y border-champagne/50">
           <div className="flex items-center justify-between gap-2 mb-4">
-            <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#1a1a1a]/70 font-sans">
+            <span className="text-[0.6875rem] uppercase tracking-[0.2em] font-semibold text-[#1a1a1a]/70 font-sans">
               Coordinate Bancarie (IBAN)
             </span>
-            <span className="text-[11px] text-sage font-medium font-sans uppercase tracking-wider">
+            <span className="text-[0.6875rem] text-sage font-medium font-sans uppercase tracking-wider">
               {bankData.banca || 'Bonifico Bancario'}
             </span>
           </div>
@@ -79,7 +79,7 @@ export const GiftSection: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="btn-secondary text-[11px] py-2 px-4 uppercase tracking-wider shrink-0 min-w-[125px] flex items-center justify-center gap-1.5"
+                className="btn-secondary text-[0.6875rem] py-2 px-4 uppercase tracking-wider shrink-0 min-w-[7.8125rem] flex items-center justify-center gap-1.5"
                 title="Copia IBAN senza spazi negli appunti"
               >
                 {copied ? (

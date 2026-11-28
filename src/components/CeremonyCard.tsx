@@ -13,7 +13,7 @@ export const CeremonyCard: React.FC = () => {
           <img
             src="./images/cappella_acquerello_sposi_v2.png"
             alt="Tenuta Tana di Volpe dipinta ad acquerello con gli sposi"
-            className="w-full h-auto max-h-[380px] object-contain mx-auto filter contrast-[1.03]"
+            className="w-full h-auto max-h-[23.75rem] object-contain mx-auto filter contrast-[1.03]"
             loading="eager"
           />
           <p className="font-serif italic text-sm sm:text-base text-[#444444] mt-2 font-normal tracking-wide">
@@ -108,7 +108,7 @@ export const CeremonyCard: React.FC = () => {
               <img
                 src="./images/casale_acquerello_sfumato.png"
                 alt="Facciata storica con edera di Tenuta Tana di Volpe ad acquerello"
-                className="w-full h-auto max-h-[380px] object-contain mx-auto filter contrast-[1.03]"
+                className="w-full h-auto max-h-[23.75rem] object-contain mx-auto filter contrast-[1.03]"
                 loading="lazy"
               />
             </div>
