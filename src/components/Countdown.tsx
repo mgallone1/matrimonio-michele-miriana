@@ -165,7 +165,7 @@ export const Countdown: React.FC = () => {
         <img
           src="./images/fiore_destra_scuro.png?v=2"
           alt="Fiore borgogna e foglie ad acquerello"
-          className="w-[8.5rem] sm:w-[10.5rem] md:w-[12rem] h-auto object-contain"
+          className="w-[10.5rem] sm:w-[13rem] md:w-[15rem] h-auto object-contain"
           loading="lazy"
         />
       </div>
