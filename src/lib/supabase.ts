@@ -66,39 +66,49 @@ export async function saveRsvp(submission: RsvpSubmission): Promise<{ success: b
   return { success: true };
 }
 
+export async function adminSignIn(email: string, password: string): Promise<{ ok: boolean; error?: string }> {
+  if (!supabase) return { ok: false, error: 'Database non configurato.' };
+  const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+  return error ? { ok: false, error: 'Email o password non corretti.' } : { ok: true };
+}
+
+export async function adminSignOut(): Promise<void> {
+  if (supabase) await supabase.auth.signOut();
+}
+
+export async function hasAdminSession(): Promise<boolean> {
+  if (!supabase) return false;
+  const { data } = await supabase.auth.getSession();
+  return Boolean(data.session);
+}
+
 export async function getAllRsvps(): Promise<RsvpSubmission[]> {
-  // If Supabase is configured, fetch live records
-  if (supabase) {
-    try {
-      const { data, error } = await supabase
-        .from('rsvp_submissions')
-        .select('*')
-        .order('created_at', { ascending: false });
+  // Con Supabase configurato le risposte arrivano solo dal database (lettura riservata all'admin)
+  if (!supabase) return getLocalRsvps();
 
-      if (!error && data) {
-        return data.map((item) => ({
-          id: item.id,
-          fullName: item.full_name,
-          email: item.email,
-          phone: item.phone,
-          attendance: item.attendance,
-          adultsCount: item.adults_count,
-          childrenCount: item.children_count,
-          dietaryNotes: item.dietary_notes,
-          dietaryTags: item.dietary_tags || [],
-          songSuggestion: item.song_suggestion,
-          wishesMessage: item.wishes_message,
-          companions: item.companions || [],
-          needTransfer: Boolean(item.need_transfer),
-          createdAt: item.created_at
-        }));
-      }
-    } catch (err) {
-      console.warn('Error reading from Supabase, falling back to local:', err);
-    }
-  }
+  const { data, error } = await supabase
+    .from('rsvp_submissions')
+    .select('*')
+    .order('created_at', { ascending: false });
 
-  return getLocalRsvps();
+  if (error) throw new Error(error.message);
+
+  return (data || []).map((item) => ({
+    id: item.id,
+    fullName: item.full_name,
+    email: item.email,
+    phone: item.phone,
+    attendance: item.attendance,
+    adultsCount: item.adults_count,
+    childrenCount: item.children_count,
+    dietaryNotes: item.dietary_notes,
+    dietaryTags: item.dietary_tags || [],
+    songSuggestion: item.song_suggestion,
+    wishesMessage: item.wishes_message,
+    companions: item.companions || [],
+    needTransfer: Boolean(item.need_transfer),
+    createdAt: item.created_at
+  }));
 }
 
 export function getLocalRsvps(): RsvpSubmission[] {

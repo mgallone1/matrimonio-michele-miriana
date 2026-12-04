@@ -19,17 +19,14 @@ create table if not exists public.rsvp_submissions (
 -- Abilita Row Level Security
 alter table public.rsvp_submissions enable row level security;
 
--- Policy per consentire l'invio delle conferme da parte degli invitati (Insert pubblico)
-create policy "Consenti inserimento RSVP pubblico"
-  on public.rsvp_submissions
-  for insert
-  with check (true);
+-- Gli invitati possono solo inviare una risposta
+create policy "Invitati: solo invio RSVP"
+  on public.rsvp_submissions for insert to anon, authenticated with check (true);
 
--- Policy di lettura (anonima per la dashboard protetta da password o autenticata)
-create policy "Consenti lettura RSVP per visualizzazione dashboard"
-  on public.rsvp_submissions
-  for select
-  using (true);
+-- Solo l'account admin autorizzato può leggere le risposte
+create policy "Admin: lettura RSVP"
+  on public.rsvp_submissions for select to authenticated
+  using ((auth.jwt() ->> 'email') = 'm.gallone1@gmail.com');
 
 -- Indici per performance
 create index if not exists idx_rsvp_created_at on public.rsvp_submissions (created_at desc);

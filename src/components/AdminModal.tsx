@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Utensils, Music, Download, Lock, RefreshCw, Bus, CreditCard, Users, Check } from 'lucide-react';
 import { RsvpSubmission } from '../types/wedding';
-import { getAllRsvps } from '../lib/supabase';
+import { getAllRsvps, adminSignIn, adminSignOut, hasAdminSession, isSupabaseConfigured } from '../lib/supabase';
 import { getBankSettings, saveBankSettings, BankSettings } from '../lib/bankSettings';
 
 interface AdminModalProps {
@@ -10,7 +10,10 @@ interface AdminModalProps {
 }
 
 export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
-  const [pin, setPin] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loginError, setLoginError] = useState('');
+  const [loadError, setLoadError] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [activeTab, setActiveTab] = useState<'guests' | 'iban'>('guests');
   const [rsvps, setRsvps] = useState<RsvpSubmission[]>([]);
@@ -21,14 +24,21 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
   const [bankFormData, setBankFormData] = useState<BankSettings>(getBankSettings);
   const [bankSaved, setBankSaved] = useState(false);
 
-  const CORRECT_PIN = '2027';
-
   const loadData = async () => {
     setIsLoading(true);
-    const data = await getAllRsvps();
-    setRsvps(data);
+    setLoadError('');
+    try {
+      setRsvps(await getAllRsvps());
+    } catch {
+      setRsvps([]);
+      setLoadError('Impossibile leggere le risposte: accesso non autorizzato o connessione assente.');
+    }
     setIsLoading(false);
   };
+
+  useEffect(() => {
+    hasAdminSession().then((ok) => ok && setIsAuthenticated(true));
+  }, []);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -39,13 +49,23 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
 
   if (!isOpen) return null;
 
-  const handlePinSubmit = (e: React.FormEvent) => {
+  const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (pin === CORRECT_PIN || pin === 'MM2027') {
+    setLoginError('');
+    const result = await adminSignIn(email, password);
+    if (result.ok) {
+      setPassword('');
       setIsAuthenticated(true);
     } else {
-      alert('PIN non corretto. Inserisci 2027.');
+      setLoginError(result.error || 'Accesso non riuscito.');
     }
+  };
+
+  const handleLogout = async () => {
+    await adminSignOut();
+    setIsAuthenticated(false);
+    setRsvps([]);
+    setEmail('');
   };
 
   const handleSaveBank = (e: React.FormEvent) => {
@@ -143,17 +163,30 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
               Area Riservata agli Sposi
             </h3>
             <p className="text-xs text-espresso/70 mb-6 font-sans">
-              Inserisci il PIN per visualizzare gli ospiti confermati o modificare le coordinate bancarie per la lista nozze.
+              Accedi con email e password per visualizzare gli ospiti confermati o modificare le coordinate bancarie per la lista nozze.
             </p>
-            <form onSubmit={handlePinSubmit} className="space-y-4">
+            {!isSupabaseConfigured && (
+              <p className="text-xs text-burgundy mb-4 font-sans">Database non configurato: accesso non disponibile.</p>
+            )}
+            <form onSubmit={handleLoginSubmit} className="space-y-4">
               <input
-                type="password"
-                placeholder="PIN (es. 2027)"
-                value={pin}
-                onChange={(e) => setPin(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-champagne focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 text-center text-lg font-mono tracking-widest bg-white"
+                type="email"
+                placeholder="Email"
+                autoComplete="username"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border border-champagne focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 text-center bg-white"
                 autoFocus
               />
+              <input
+                type="password"
+                placeholder="Password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border border-champagne focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 text-center bg-white"
+              />
+              {loginError && <p className="text-xs text-burgundy font-sans">{loginError}</p>}
               <button type="submit" className="btn-primary w-full text-sm">
                 Accedi alla Dashboard
               </button>
@@ -170,6 +203,9 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                   Michele &amp; Miriana • Nozze 2027
                 </h3>
               </div>
+              <button type="button" onClick={handleLogout} className="text-xs underline text-espresso/70 font-sans self-start">
+                Esci
+              </button>
 
               {/* Tab Selector */}
               <div className="flex items-center gap-1.5 p-1 bg-paper-subtle rounded-xl border border-champagne/60 self-start sm:self-auto">
@@ -301,6 +337,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
             {/* TAB 2: LISTA OSPITI & RSVP */}
             {activeTab === 'guests' && (
               <>
+                {loadError && <p className="text-xs text-burgundy font-sans mb-3">{loadError}</p>}
                 <div className="flex items-center justify-end gap-2 mb-6">
                   <button
                     type="button"
