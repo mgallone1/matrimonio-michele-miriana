@@ -9,7 +9,7 @@ interface TimeLeft {
 
 export const Countdown: React.FC = () => {
   // Ora locale italiana (Europe/Rome) per adattarsi automaticamente sia all'ora solare (CET) che all'ora legale (CEST)
-  const targetWallClockMs = Date.UTC(2027, 6, 2, 0, 0, 0);
+  const targetWallClockMs = Date.UTC(2027, 6, 2, 16, 30, 0);
 
   const getRomeWallClockMs = (date: Date): number => {
     const parts = new Intl.DateTimeFormat('en-US', {

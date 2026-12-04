@@ -207,11 +207,11 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                   <div className="flex items-center gap-2 mb-2">
                     <CreditCard className="w-5 h-5 text-burgundy" />
                     <h4 className="font-serif text-xl font-medium text-espresso">
-                      Coordinate Bancarie &amp; Lista Nozze
+                      Coordinate Bancarie e Lista Nozze
                     </h4>
                   </div>
                   <p className="text-xs text-espresso/70 font-sans leading-relaxed">
-                    Modifica qui le informazioni che compaiono nella sezione <strong>Lista Nozze &amp; Luna di Miele</strong> del sito. I cambiamenti avranno effetto immediato sul sito.
+                    Modifica qui le informazioni che compaiono nella sezione <strong>Lista Nozze e Luna di Miele</strong> del sito. I cambiamenti avranno effetto immediato sul sito.
                   </p>
                 </div>
 

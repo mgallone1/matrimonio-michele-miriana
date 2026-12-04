@@ -40,7 +40,7 @@ export const GiftSection: React.FC = () => {
           Un Pensiero per il Nostro Futuro
         </p>
         <h2 className="font-serif text-3xl sm:text-5xl text-[#1a1a1a] font-normal">
-          Lista Nozze &amp; Luna di Miele
+          Lista Nozze e Luna di Miele
         </h2>
       </div>
 

@@ -57,12 +57,12 @@ export const FaqSection: React.FC = () => {
 
   const accommodations = [
     {
-      name: 'B&B & Agriturismi Tenuta Tana di Volpe',
+      name: 'Bed and Breakfast e Agriturismi Tenuta Tana di Volpe',
       zone: 'Albanella (a 2-5 min dalla Tenuta)',
       note: 'Strutture immerse negli uliveti convenzionate per le nozze',
     },
     {
-      name: 'Hotel & Resort Zona Paestum Templi',
+      name: 'Hotel e Resort Zona Paestum Templi',
       zone: 'Capaccio Paestum (12-15 min)',
       note: 'Strutture 4 stelle vicine al Parco Archeologico e al mare',
     },
@@ -76,10 +76,10 @@ export const FaqSection: React.FC = () => {
     <section id="faq" className="py-20 px-4 max-w-5xl mx-auto scroll-mt-10 bg-white">
       <div className="text-center mb-16">
         <p className="font-sans text-xs uppercase tracking-[0.35em] text-sage font-medium mb-3">
-          Domande Frequenti &amp; Info
+          Domande Frequenti e Info
         </p>
         <h2 className="font-serif text-3xl sm:text-5xl text-[#1a1a1a] font-normal">
-          Dettagli &amp; Consigli Utili
+          Dettagli e Consigli Utili
         </h2>
       </div>
 

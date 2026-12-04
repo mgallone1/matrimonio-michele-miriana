@@ -34,3 +34,8 @@ create policy "Consenti lettura RSVP per visualizzazione dashboard"
 -- Indici per performance
 create index if not exists idx_rsvp_created_at on public.rsvp_submissions (created_at desc);
 create index if not exists idx_rsvp_attendance on public.rsvp_submissions (attendance);
+
+-- Colonne usate dal form RSVP (accompagnatori e richiesta navetta).
+-- Esegui questo blocco anche su un database già creato: è idempotente.
+alter table public.rsvp_submissions add column if not exists companions jsonb;
+alter table public.rsvp_submissions add column if not exists need_transfer boolean not null default false;

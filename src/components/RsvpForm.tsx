@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { RsvpSubmission, Companion } from '../types/wedding';
@@ -22,6 +22,8 @@ export const RsvpForm: React.FC = () => {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
+  // Id stabile per invio: un nuovo tentativo dopo un errore non crea duplicati
+  const submissionId = useRef(`rsvp_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`);
 
   const handleAdultsChange = (num: number) => {
     setFormData((prev) => ({ ...prev, adultsCount: num }));
@@ -37,9 +39,11 @@ export const RsvpForm: React.FC = () => {
     setCompanions((prev) => {
       const next: Companion[] = [];
       const additionalAdults = Math.max(0, adults - 1);
+      const prevAdults = prev.filter((c) => !c.isChild);
+      const prevChildren = prev.filter((c) => c.isChild);
 
       for (let i = 0; i < additionalAdults; i++) {
-        const existing = prev[i] && !prev[i].isChild ? prev[i] : null;
+        const existing = prevAdults[i] || null;
         next.push(
           existing || {
             id: `comp_adult_${i + 1}`,
@@ -52,8 +56,7 @@ export const RsvpForm: React.FC = () => {
       }
 
       for (let j = 0; j < children; j++) {
-        const existingIdx = additionalAdults + j;
-        const existing = prev[existingIdx] && prev[existingIdx].isChild ? prev[existingIdx] : null;
+        const existing = prevChildren[j] || null;
         next.push(
           existing || {
             id: `comp_child_${j + 1}`,
@@ -127,24 +130,26 @@ export const RsvpForm: React.FC = () => {
     setStatus('loading');
     setErrorMessage('');
 
+    const isAttending = formData.attendance === 'attending';
     const submission: RsvpSubmission = {
+      id: submissionId.current,
       fullName: sanitizeText(formData.fullName, 100),
       phone: sanitizeText(formData.phone, 30),
       attendance: formData.attendance,
-      adultsCount: Number(formData.adultsCount),
-      childrenCount: Number(formData.childrenCount),
-      companions: companions.map((c) => ({
+      adultsCount: isAttending ? Number(formData.adultsCount) : 1,
+      childrenCount: isAttending ? Number(formData.childrenCount) : 0,
+      companions: (isAttending ? companions : []).map((c) => ({
         id: c.id,
         fullName: sanitizeText(c.fullName, 100),
         isChild: Boolean(c.isChild),
         dietaryTags: c.dietaryTags || [],
         dietaryNotes: sanitizeText(c.dietaryNotes || '', 200),
       })),
-      dietaryNotes: sanitizeText(formData.dietaryNotes, 300),
-      dietaryTags: selectedTags,
-      songSuggestion: sanitizeText(formData.songSuggestion, 120),
+      dietaryNotes: isAttending ? sanitizeText(formData.dietaryNotes, 300) : '',
+      dietaryTags: isAttending ? selectedTags : [],
+      songSuggestion: isAttending ? sanitizeText(formData.songSuggestion, 120) : '',
       wishesMessage: sanitizeText(formData.wishesMessage, 500),
-      needTransfer: Boolean(formData.needTransfer),
+      needTransfer: isAttending && Boolean(formData.needTransfer),
       createdAt: new Date().toISOString(),
     };
 
@@ -172,7 +177,7 @@ export const RsvpForm: React.FC = () => {
           Conferma di Presenza
         </p>
         <h2 className="font-serif text-3xl sm:text-5xl text-espresso font-normal">
-          RSVP &amp; Partecipazione
+          RSVP e Partecipazione
         </h2>
         <p className="font-sans text-xs uppercase tracking-[0.25em] text-sage font-medium mt-2">
           Gradita gentile conferma entro il 30 Aprile 2027
@@ -208,6 +213,7 @@ export const RsvpForm: React.FC = () => {
                 });
                 setCompanions([]);
                 setSelectedTags([]);
+                submissionId.current = `rsvp_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
               }}
               className="btn-secondary text-xs"
             >

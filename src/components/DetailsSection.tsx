@@ -9,12 +9,12 @@ export const DetailsSection: React.FC = () => {
       note: 'Disponibilità limitata, contattare direttamente gli sposi',
     },
     {
-      name: 'Hotel & Relais a Paestum',
+      name: 'Hotel e Relais a Paestum',
       type: 'A circa 15 min dalla Tenuta',
       note: 'Strutture vista templi o vicine al mare',
     },
     {
-      name: 'B&B & Agriturismi ad Albanella',
+      name: 'Bed and Breakfast e Agriturismi ad Albanella',
       type: 'A 5-10 min dalla Tenuta',
       note: 'Immersi nella tranquillità delle colline cilentane',
     },
@@ -25,7 +25,7 @@ export const DetailsSection: React.FC = () => {
       <div className="text-center mb-12">
         <p className="font-serif italic text-espresso/70 text-base mb-1">Tutto quello che c’è da sapere</p>
         <h2 className="font-serif text-3xl sm:text-4xl text-espresso font-medium">
-          Dettagli &amp; Consigli Utili
+          Dettagli e Consigli Utili
         </h2>
         <div className="flex justify-center my-4">
           <img src="/icons/dahlia-divider.svg" alt="" className="h-6 opacity-60 text-burgundy max-w-xs" />
@@ -59,7 +59,7 @@ export const DetailsSection: React.FC = () => {
             <Hotel className="w-6 h-6" />
           </div>
           <h3 className="font-serif italic text-2xl font-normal text-espresso mb-2">
-            Alloggi &amp; Pernottamento
+            Alloggi e Pernottamento
           </h3>
           <p className="text-espresso/75 text-sm leading-relaxed mb-4 font-serif">
             Per chi desidera fermarsi per il weekend e scoprire il Cilento o i Templi di Paestum, ecco le migliori opzioni di pernottamento:

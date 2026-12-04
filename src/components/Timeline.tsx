@@ -12,7 +12,7 @@ export const Timeline: React.FC = () => {
   const steps: TimelineStep[] = [
     {
       time: '16:30',
-      title: 'Arrivo degli Ospiti & Benvenuto',
+      title: 'Arrivo degli Ospiti e Benvenuto',
       subtitle: 'La Corte Storica di Tenuta Tana di Volpe',
       description: 'Accoglienza fresca tra calici di bollicine, musica soffusa e la brezza collinare.',
     },
@@ -24,7 +24,7 @@ export const Timeline: React.FC = () => {
     },
     {
       time: '18:15',
-      title: 'Aperitivo & Isole Gastronomiche',
+      title: 'Aperitivo e Isole Gastronomiche',
       subtitle: 'Il Giardino delle Bouganville',
       description: 'Specialità cilentane, show cooking a vista e brindisi al tramonto sulle colline.',
     },
@@ -36,13 +36,13 @@ export const Timeline: React.FC = () => {
     },
     {
       time: '22:30',
-      title: 'Taglio della Torta & Sweet Table',
+      title: 'Taglio della Torta e Sweet Table',
       subtitle: 'La Corte Illuminata dai Filari di Luci',
       description: 'La torta nuziale, il buffet dei dolci, la fontana di cioccolato e il brindisi d’augurio.',
     },
     {
       time: '23:30',
-      title: 'Open Bar & DJ Set',
+      title: 'Open Bar e DJ Set',
       subtitle: 'Fino a Notte Fonda',
       description: 'Cocktail d’autore, musica, balli scatenati e festeggiamenti sotto le stelle.',
     },

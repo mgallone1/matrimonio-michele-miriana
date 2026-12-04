@@ -23,8 +23,9 @@ export async function saveRsvp(submission: RsvpSubmission): Promise<{ success: b
   // Always save locally as immediate safety backup
   try {
     const existing = getLocalRsvps();
-    existing.unshift(submissionWithId);
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(existing));
+    const deduped = existing.filter((r) => r.id !== submissionWithId.id);
+    deduped.unshift(submissionWithId);
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(deduped));
   } catch (err) {
     console.warn('Local storage backup error:', err);
   }
@@ -52,13 +53,13 @@ export async function saveRsvp(submission: RsvpSubmission): Promise<{ success: b
       ]);
 
       if (error) {
-        console.error('Supabase insert error, saved locally:', error);
-        return { success: true, error: 'Saved locally (database sync pending)' };
+        console.error('Supabase insert error:', error);
+        return { success: false, error: 'Non siamo riusciti a registrare la risposta. Riprova tra poco.' };
       }
       return { success: true };
     } catch (dbErr) {
-      console.warn('Network error during Supabase sync, saved locally:', dbErr);
-      return { success: true, error: 'Saved locally' };
+      console.warn('Network error during Supabase sync:', dbErr);
+      return { success: false, error: 'Connessione assente: la risposta non è stata inviata. Riprova.' };
     }
   }
 
@@ -87,6 +88,8 @@ export async function getAllRsvps(): Promise<RsvpSubmission[]> {
           dietaryTags: item.dietary_tags || [],
           songSuggestion: item.song_suggestion,
           wishesMessage: item.wishes_message,
+          companions: item.companions || [],
+          needTransfer: Boolean(item.need_transfer),
           createdAt: item.created_at
         }));
       }
