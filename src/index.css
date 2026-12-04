@@ -119,3 +119,11 @@
   flex: 1;
   background: linear-gradient(to right, transparent, #dacdbd, transparent);
 }
+
+/* iOS Safari zooma la pagina quando un campo ha un testo sotto i 16px.
+   Fuori da @layer e con !important batte anche le classi Tailwind (text-xs, text-sm). */
+@media (max-width: 1024px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
