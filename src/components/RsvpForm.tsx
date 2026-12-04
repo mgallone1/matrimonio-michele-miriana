@@ -317,7 +317,7 @@ export const RsvpForm: React.FC = () => {
                     >
                       {[0, 1, 2, 3, 4].map((num) => (
                         <option key={num} value={num}>
-                          {num} {num === 0 ? 'Nessun bambino' : num === 1 ? '1 Bambino' : `${num} Bambini`}
+                          {num === 0 ? 'Nessun bambino' : num === 1 ? '1 Bambino' : `${num} Bambini`}
                         </option>
                       ))}
                     </select>
