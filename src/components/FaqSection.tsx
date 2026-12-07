@@ -75,6 +75,12 @@ export const FaqSection: React.FC = () => {
         <h2 className="font-serif text-3xl sm:text-5xl text-[#1a1a1a] font-normal">
           Dettagli e Consigli Utili
         </h2>
+        <img
+          src="./images/cuore_linea.png?v=1"
+          alt=""
+          className="w-full max-w-xs sm:max-w-sm h-auto mx-auto mt-3 select-none pointer-events-none"
+          loading="lazy"
+        />
       </div>
 
       <div className="space-y-10 sm:space-y-12">
