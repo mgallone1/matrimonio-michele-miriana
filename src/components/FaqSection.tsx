@@ -67,7 +67,7 @@ export const FaqSection: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="py-20 px-4 max-w-5xl mx-auto scroll-mt-10 bg-white">
+    <section id="faq" className="pt-14 sm:pt-20 pb-2 px-4 max-w-5xl mx-auto scroll-mt-10 bg-white">
       <div className="text-center mb-6 sm:mb-8">
         <p className="font-sans text-xs uppercase tracking-[0.35em] text-sage font-medium mb-3">
           Domande Frequenti e Info
@@ -77,8 +77,8 @@ export const FaqSection: React.FC = () => {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start mb-12">
-        <div className="lg:col-span-2 space-y-3">
+      <div className="space-y-10 sm:space-y-12">
+        <div className="max-w-3xl mx-auto space-y-3">
           {faqs.map((faq) => {
             const isOpen = openId === faq.id;
             return (
@@ -111,19 +111,19 @@ export const FaqSection: React.FC = () => {
           })}
         </div>
 
-        <div className="py-6 space-y-4 lg:border-l lg:border-champagne/40 lg:pl-8">
-          <div className="flex items-center gap-2.5 text-[#1a1a1a] font-serif italic text-2xl font-normal pb-3 border-b border-champagne/40">
+        <div className="max-w-3xl mx-auto py-6 space-y-4 text-center border-t border-champagne/40">
+          <div className="flex items-center justify-center gap-2.5 text-[#1a1a1a] font-serif italic text-2xl font-normal pb-1">
             <Hotel className="w-5 h-5 text-sage" />
             <span>Dove Soggiornare</span>
           </div>
 
-          <p className="text-xs text-[#444444] font-sans leading-relaxed">
+          <p className="text-xs text-[#444444] font-sans leading-relaxed max-w-xl mx-auto">
             Per chi desidera pernottare nei dintorni della tenuta, ecco alcune zone consigliate nelle immediate vicinanze:
           </p>
 
-          <div className="space-y-3 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1 pt-2 max-w-xl mx-auto text-center">
             {accommodations.map((acc, idx) => (
-              <div key={idx} className="py-2.5 border-b border-champagne/30 text-xs">
+              <div key={idx} className="py-2.5 border-b sm:border-b-0 border-champagne/30 text-xs">
                 <strong className="block font-medium text-[#1a1a1a] font-serif text-sm">
                   {acc.name}
                 </strong>
@@ -133,7 +133,7 @@ export const FaqSection: React.FC = () => {
             ))}
           </div>
 
-          <p className="text-[0.6875rem] text-[#666666] font-sans pt-2 border-t border-champagne/40">
+          <p className="text-[0.6875rem] text-[#666666] font-sans pt-3">
             Per suggerimenti personalizzati o supporto con le prenotazioni, scriveteci nel modulo RSVP.
           </p>
         </div>
