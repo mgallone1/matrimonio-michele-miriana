@@ -16,9 +16,6 @@ export const CeremonyCard: React.FC = () => {
             className="w-full h-auto max-h-[23.75rem] object-contain mx-auto filter contrast-[1.03]"
             loading="eager"
           />
-          <p className="font-serif italic text-sm sm:text-base text-[#444444] mt-2 font-normal tracking-wide">
-            Tenuta Tana di Volpe
-          </p>
         </div>
       </div>
 

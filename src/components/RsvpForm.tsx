@@ -190,12 +190,12 @@ export const RsvpForm: React.FC = () => {
   };
 
   const choiceClass =
-    'p-6 rounded-2xl border text-left transition-all border-champagne hover:border-burgundy/40 bg-white';
+    'p-6 rounded-2xl border text-left transition-all border-burgundy bg-burgundy hover:bg-burgundy-light shadow-sm';
 
   const firstName = formData.fullName.trim().split(/\s+/)[0] || '';
 
   return (
-    <section id="rsvp" className="py-20 px-4 max-w-3xl mx-auto scroll-mt-10 bg-white">
+    <section id="rsvp" className="pt-6 sm:pt-8 pb-20 px-4 max-w-3xl mx-auto scroll-mt-10 bg-white">
       <div className="text-center mb-12">
         <p className="font-sans text-xs uppercase tracking-[0.35em] text-sage font-medium mb-3">
           Conferma di Presenza
@@ -209,12 +209,12 @@ export const RsvpForm: React.FC = () => {
       {/* Solo le due scelte: il resto del modulo si apre in un popup */}
       <div className="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
         <button type="button" onClick={() => openModal('attending')} className={choiceClass}>
-          <p className="font-serif text-xl font-medium text-espresso mb-1">Sì, sarò presente!</p>
-          <p className="text-xs text-espresso/60 font-sans">Festeggeremo insieme</p>
+          <p className="font-serif text-xl font-medium text-[#FAF7F2] mb-1">Sì, sarò presente!</p>
+          <p className="text-xs text-[#FAF7F2]/80 font-sans">Festeggeremo insieme</p>
         </button>
         <button type="button" onClick={() => openModal('declined')} className={choiceClass}>
-          <p className="font-serif text-xl font-medium text-espresso mb-1">Non potrò esserci</p>
-          <p className="text-xs text-espresso/60 font-sans">Vi sarò vicino con il pensiero</p>
+          <p className="font-serif text-xl font-medium text-[#FAF7F2] mb-1">Non potrò esserci</p>
+          <p className="text-xs text-[#FAF7F2]/80 font-sans">Vi sarò vicino con il pensiero</p>
         </button>
       </div>
 

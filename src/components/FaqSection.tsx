@@ -117,7 +117,7 @@ export const FaqSection: React.FC = () => {
           })}
         </div>
 
-        <div className="max-w-3xl mx-auto py-6 space-y-4 text-center border-t border-champagne/40">
+        <div className="max-w-3xl mx-auto py-6 space-y-4 text-center">
           <div className="flex items-center justify-center gap-2.5 text-[#1a1a1a] font-serif italic text-2xl font-normal pb-1">
             <Hotel className="w-5 h-5 text-sage" />
             <span>Dove Soggiornare</span>

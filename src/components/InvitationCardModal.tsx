@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 import gsap from 'gsap';
-import { Sparkles } from 'lucide-react';
 
 interface InvitationCardModalProps {
   isOpen: boolean;
@@ -79,24 +78,10 @@ export const InvitationCardModal: React.FC<InvitationCardModalProps> = ({ isOpen
             Hanno il piacere di invitarvi al loro matrimonio
           </p>
 
-          {/* Data e Luogo in stile sartoriale pulito */}
-          <div className="mb-8 text-center space-y-1.5">
-            <p className="font-script text-4xl sm:text-5xl text-burgundy font-normal select-none leading-none tracking-wide">
-              2 Luglio 2027
-            </p>
-            <p className="font-sans text-[11px] sm:text-xs tracking-[0.2em] text-sage uppercase font-medium pt-1">
-              Tenuta Tana di Volpe • Albanella (SA)
-            </p>
-          </div>
 
           {/* Pulsante Entra neutro, sofisticato ed elegante (non bordeaux) */}
-          <button
-            type="button"
-            onClick={handleReveal}
-            className="w-full max-w-xs py-3.5 px-6 rounded-full bg-[#FAF7F2] hover:bg-[#F2ECE1] text-[#2c2c2c] border border-champagne hover:border-[#bfa780] shadow-sm hover:shadow-md active:scale-98 transition-all flex items-center justify-center gap-2 group text-xs sm:text-sm uppercase tracking-[0.18em] font-medium font-sans cursor-pointer"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-sage group-hover:scale-110 transition-transform" />
-            <span>Entra nell’Invito</span>
+          <button type="button" onClick={handleReveal} className="btn-primary text-xs uppercase tracking-[0.18em] w-full max-w-xs">
+            Entra nell’Invito
           </button>
         </div>
       </div>
