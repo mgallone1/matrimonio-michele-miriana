@@ -442,8 +442,8 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                           <div className="text-xs text-espresso/70 font-sans">
                             {item.attendance === 'attending' ? (
                               <span>
-                                Confermati: <strong>{item.adultsCount} Adulti</strong>
-                                {item.childrenCount ? `, <strong>${item.childrenCount} Bambini</strong>` : ''}
+                                Confermati: <strong>{item.adultsCount} {item.adultsCount === 1 ? 'adulto' : 'adulti'}</strong>
+                                {item.childrenCount ? <>, <strong>{item.childrenCount} {item.childrenCount === 1 ? 'bambino' : 'bambini'}</strong></> : null}
                               </span>
                             ) : (
                               <span className="text-espresso/50 italic">Non potrà essere presente</span>
