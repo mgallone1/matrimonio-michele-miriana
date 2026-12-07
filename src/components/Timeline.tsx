@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 interface TimelineStep {
   time: string;
   title: string;
-  subtitle: string;
   description: string;
 }
 
@@ -12,39 +11,33 @@ export const Timeline: React.FC = () => {
   const steps: TimelineStep[] = [
     {
       time: '16:30',
-      title: 'Arrivo degli Ospiti e Benvenuto',
-      subtitle: 'La Corte Storica di Tenuta Tana di Volpe',
-      description: 'Accoglienza fresca tra calici di bollicine, musica soffusa e la brezza collinare.',
+      title: 'Accoglienza degli Ospiti',
+      description: 'Il benvenuto agli invitati con un calice di bollicine, in attesa del rito.',
     },
     {
       time: '17:00',
-      title: 'Rito Civile di Nozze',
-      subtitle: 'Il Prato all’Inglese tra gli Ulivi',
-      description: 'Lo scambio delle nostre promesse e delle fedi, circondati dal vostro affetto e dai giardini.',
+      title: 'Rito Civile',
+      description: 'Lo scambio delle promesse e delle fedi, circondati dall’affetto di chi amiamo.',
     },
     {
       time: '18:15',
-      title: 'Aperitivo e Isole Gastronomiche',
-      subtitle: 'Il Giardino delle Bouganville',
-      description: 'Specialità cilentane, show cooking a vista e brindisi al tramonto sulle colline.',
+      title: 'Aperitivo di Benvenuto',
+      description: 'Specialità cilentane, show cooking e il primo brindisi degli sposi.',
     },
     {
       time: '20:00',
-      title: 'Cena Nuziale Placée',
-      subtitle: 'La Terrazza degli Ulivi',
-      description: 'Un percorso di sapori tipici campani, abbinamenti di vini e atmosfera romantica.',
+      title: 'Ricevimento e Cena',
+      description: 'Una cena servita al tavolo con i sapori della tradizione campana e una selezione di vini, accompagnata da intrattenimento musicale e balli.',
     },
     {
       time: '22:30',
-      title: 'Taglio della Torta e Sweet Table',
-      subtitle: 'La Corte Illuminata dai Filari di Luci',
-      description: 'La torta nuziale, il buffet dei dolci, la fontana di cioccolato e il brindisi d’augurio.',
+      title: 'Taglio della Torta',
+      description: 'Il taglio della torta nuziale, il brindisi finale e il buffet dei dolci.',
     },
     {
       time: '23:30',
-      title: 'Open Bar e DJ Set',
-      subtitle: 'Fino a Notte Fonda',
-      description: 'Cocktail d’autore, musica, balli scatenati e festeggiamenti sotto le stelle.',
+      title: 'Musica e Open Bar',
+      description: 'Cocktail d’autore, musica e balli per festeggiare insieme fino a notte fonda.',
     },
   ];
 
@@ -133,12 +126,9 @@ export const Timeline: React.FC = () => {
                     <span className="font-serif text-2xl font-normal text-burgundy tracking-wide block mb-1">
                       {step.time}
                     </span>
-                    <h3 className="font-serif italic text-2xl font-normal text-[#1a1a1a] mb-1">
+                    <h3 className="font-serif italic text-2xl font-normal text-[#1a1a1a] mb-2">
                       {step.title}
                     </h3>
-                    <p className="text-xs uppercase tracking-wider text-sage font-sans font-medium mb-2">
-                      {step.subtitle}
-                    </p>
                     <p className="text-sm text-[#444444] font-serif leading-relaxed">
                       {step.description}
                     </p>

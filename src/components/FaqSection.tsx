@@ -59,7 +59,7 @@ export const FaqSection: React.FC = () => {
     {
       name: 'Bed and Breakfast e Agriturismi Tenuta Tana di Volpe',
       zone: 'Albanella (a 2-5 min dalla Tenuta)',
-      note: 'Strutture immerse negli uliveti convenzionate per le nozze',
+      note: 'Strutture convenzionate per le nozze',
     },
     {
       name: 'Hotel e Resort Zona Paestum Templi',
