@@ -24,7 +24,8 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
   const [bankFormData, setBankFormData] = useState<BankSettings>(getBankSettings);
   const [bankSaved, setBankSaved] = useState(false);
 
-  const handleDelete = async (id: string, name: string) => {
+  const handleDelete = async (id: string | undefined, name: string) => {
+    if (!id) return;
     if (!window.confirm(`Eliminare la risposta di ${name}? L'operazione non si può annullare.`)) return;
     try {
       await deleteRsvp(id);
