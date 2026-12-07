@@ -19,7 +19,6 @@ export interface RsvpSubmission {
   dietaryTags: string[];
   songSuggestion?: string;
   wishesMessage?: string;
-  needTransfer?: boolean;
   createdAt: string;
 }
 

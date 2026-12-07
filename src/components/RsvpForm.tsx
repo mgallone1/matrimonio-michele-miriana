@@ -15,7 +15,6 @@ export const RsvpForm: React.FC = () => {
     dietaryNotes: '',
     songSuggestion: '',
     wishesMessage: '',
-    needTransfer: false,
   });
 
   const [companions, setCompanions] = useState<Companion[]>([]);
@@ -149,7 +148,6 @@ export const RsvpForm: React.FC = () => {
       dietaryTags: isAttending ? selectedTags : [],
       songSuggestion: isAttending ? sanitizeText(formData.songSuggestion, 120) : '',
       wishesMessage: sanitizeText(formData.wishesMessage, 500),
-      needTransfer: isAttending && Boolean(formData.needTransfer),
       createdAt: new Date().toISOString(),
     };
 
@@ -209,7 +207,6 @@ export const RsvpForm: React.FC = () => {
                   dietaryNotes: '',
                   songSuggestion: '',
                   wishesMessage: '',
-                  needTransfer: false,
                 });
                 setCompanions([]);
                 setSelectedTags([]);
@@ -417,27 +414,6 @@ export const RsvpForm: React.FC = () => {
                   onChange={(e) => setFormData({ ...formData, songSuggestion: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl border border-champagne focus:border-burgundy bg-white text-espresso placeholder:text-espresso/35 text-sm font-sans"
                 />
-              </div>
-            )}
-
-            {/* Richiesta Transfer */}
-            {formData.attendance === 'attending' && (
-              <div className="p-4 rounded-xl bg-white border border-champagne flex items-start gap-3">
-                <input
-                  id="needTransfer"
-                  type="checkbox"
-                  checked={formData.needTransfer}
-                  onChange={(e) => setFormData({ ...formData, needTransfer: e.target.checked })}
-                  className="mt-1 h-4 w-4 rounded border-champagne text-burgundy focus:ring-burgundy"
-                />
-                <label htmlFor="needTransfer" className="text-xs text-espresso leading-relaxed cursor-pointer font-sans">
-                  <span className="font-semibold block text-espresso mb-0.5">
-                    Richiesta Informazioni Navetta / Transfer
-                  </span>
-                  <span className="text-espresso/70">
-                    Spunta se prevedi di arrivare in treno (Stazione Capaccio / Paestum) o necessiti di supporto logistico.
-                  </span>
-                </label>
               </div>
             )}
 

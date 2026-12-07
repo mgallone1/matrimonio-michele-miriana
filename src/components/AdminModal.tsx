@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Utensils, Music, Download, Lock, RefreshCw, Bus, CreditCard, Users, Check } from 'lucide-react';
+import { X, Utensils, Music, Download, Lock, RefreshCw, CreditCard, Users, Check } from 'lucide-react';
 import { RsvpSubmission } from '../types/wedding';
 import { getAllRsvps, adminSignIn, adminSignOut, hasAdminSession, isSupabaseConfigured } from '../lib/supabase';
 import { getBankSettings, saveBankSettings, BankSettings } from '../lib/bankSettings';
@@ -79,7 +79,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
   const declinedList = rsvps.filter((r) => r.attendance === 'declined');
   const totalAdults = attendingList.reduce((acc, curr) => acc + (curr.adultsCount || 1), 0);
   const totalChildren = attendingList.reduce((acc, curr) => acc + (curr.childrenCount || 0), 0);
-  const transferRequests = attendingList.filter((r) => r.needTransfer).length;
 
   const dietaryMap: Record<string, number> = {};
   attendingList.forEach((r) => {
@@ -101,7 +100,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
       'Telefono',
       'Intolleranze Selezionate',
       'Note Cucina',
-      'Richiesta Transfer',
       'Canzone Suggerita',
       'Messaggio',
     ];
@@ -116,7 +114,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
       `"${(r.phone || '').replace(/"/g, '""')}"`,
       `"${(r.dietaryTags || []).join(', ')}"`,
       `"${(r.dietaryNotes || '').replace(/"/g, '""')}"`,
-      r.needTransfer ? 'Sì' : 'No',
       `"${(r.songSuggestion || '').replace(/"/g, '""')}"`,
       `"${(r.wishesMessage || '').replace(/"/g, '""')}"`,
     ]);
@@ -360,7 +357,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                 </div>
 
                 {/* KPI Cards */}
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 mb-8">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
                   <div className="bg-white p-4 rounded-2xl border border-champagne shadow-sm">
                     <span className="text-xs text-espresso/60 block font-sans">Adulti</span>
                     <span className="font-serif text-3xl font-light text-burgundy">{totalAdults}</span>
@@ -372,10 +369,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                   <div className="bg-white p-4 rounded-2xl border border-champagne shadow-sm">
                     <span className="text-xs text-espresso/60 block font-sans">Famiglie OK</span>
                     <span className="font-serif text-3xl font-light text-espresso">{attendingList.length}</span>
-                  </div>
-                  <div className="bg-white p-4 rounded-2xl border border-champagne shadow-sm">
-                    <span className="text-xs text-espresso/60 block font-sans">Transfer</span>
-                    <span className="font-serif text-3xl font-light text-burgundy/80">{transferRequests}</span>
                   </div>
                   <div className="bg-white p-4 rounded-2xl border border-champagne shadow-sm">
                     <span className="text-xs text-espresso/60 block font-sans">Assenti</span>
@@ -473,13 +466,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                                 </div>
                               ))}
                             </div>
-                          )}
-
-                          {item.needTransfer && (
-                            <p className="text-xs text-sage font-medium mt-1 font-sans flex items-center gap-1">
-                              <Bus className="w-3.5 h-3.5" />
-                              <span>Richiesta navetta/transfer da stazione o alloggio</span>
-                            </p>
                           )}
 
                           {(item.dietaryTags?.length > 0 || item.dietaryNotes) && (

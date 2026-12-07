@@ -27,13 +27,13 @@ export const FaqSection: React.FC = () => {
       id: 'faq-3',
       question: 'L’evento si svolgerà all’aperto o al chiuso? Cosa succede in caso di pioggia?',
       answer:
-        'Il rito civile e l’aperitivo al tramonto si terranno nei giardini all’aperto della tenuta. In caso di condizioni meteo avverse o temperature estive elevate, la tenuta dispone di sale climatizzate e di ampi porticati storici coperti che garantiscono totale serenità e comfort.',
+        'Tutta la giornata si svolgerà all’aperto, nei giardini della tenuta: dal rito civile all’aperitivo, fino alla cena e alla festa. In caso di condizioni meteo avverse o temperature estive elevate, la tenuta dispone di sale climatizzate e di ampi porticati storici coperti che garantiscono totale serenità e comfort.',
     },
     {
       id: 'faq-4',
       question: 'Qual è il dress code consigliato e che scarpe scegliere?',
       answer:
-        'Dress Code: Elegante Estivo. Ispiratevi ai toni della natura, del blush e dell’estate cilentana. Per le signore: la cerimonia e l’aperitivo si svolgeranno sui prati all’inglese, consigliamo scarpe con tacco comodo, plateau o zeppa.',
+        'Dress Code: Elegante Estivo. Ispiratevi ai toni della natura, del blush e dell’estate cilentana. Per le signore: la giornata si svolgerà all’aperto, in parte sui prati all’inglese, consigliamo scarpe con tacco comodo, plateau o zeppa.',
     },
     {
       id: 'faq-5',
@@ -46,12 +46,6 @@ export const FaqSection: React.FC = () => {
       question: 'Come posso segnalare allergie, celiachia o diete particolari?',
       answer:
         'Nel modulo RSVP troverete campi dedicati a intolleranze alimentari, allergie, celiachia o scelte vegetariane/vegane per voi e per ciascun accompagnatore. Lo chef preparerà portate dedicate.',
-    },
-    {
-      id: 'faq-7',
-      question: 'Avete previsto una navetta o transfer?',
-      answer:
-        'Sì! Per chi arriva in treno alla stazione di Paestum/Capaccio o per gli ospiti che alloggiano nelle vicinanze senza automobile, è possibile richiedere il servizio navetta selezionando l’opzione direttamente nel modulo RSVP.',
     },
   ];
 
@@ -74,7 +68,7 @@ export const FaqSection: React.FC = () => {
 
   return (
     <section id="faq" className="py-20 px-4 max-w-5xl mx-auto scroll-mt-10 bg-white">
-      <div className="text-center mb-16">
+      <div className="text-center mb-6 sm:mb-8">
         <p className="font-sans text-xs uppercase tracking-[0.35em] text-sage font-medium mb-3">
           Domande Frequenti e Info
         </p>

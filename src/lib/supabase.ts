@@ -47,7 +47,6 @@ export async function saveRsvp(submission: RsvpSubmission): Promise<{ success: b
           song_suggestion: submissionWithId.songSuggestion || null,
           wishes_message: submissionWithId.wishesMessage || null,
           companions: submissionWithId.companions || null,
-          need_transfer: submissionWithId.needTransfer || false,
           created_at: submissionWithId.createdAt
         }
       ]);
@@ -106,7 +105,6 @@ export async function getAllRsvps(): Promise<RsvpSubmission[]> {
     songSuggestion: item.song_suggestion,
     wishesMessage: item.wishes_message,
     companions: item.companions || [],
-    needTransfer: Boolean(item.need_transfer),
     createdAt: item.created_at
   }));
 }
