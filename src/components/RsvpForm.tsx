@@ -195,9 +195,9 @@ export const RsvpForm: React.FC = () => {
   const firstName = formData.fullName.trim().split(/\s+/)[0] || '';
 
   return (
-    <section id="rsvp" className="pt-8 sm:pt-10 pb-10 px-4 max-w-3xl mx-auto scroll-mt-10 bg-white">
+    <section id="rsvp" className="pt-phi-5 sm:pt-phi-6 pb-phi-5 px-4 max-w-3xl mx-auto scroll-mt-10 bg-white">
       <div className="text-center mb-12">
-        <p className="font-sans text-xs uppercase tracking-[0.35em] text-sage font-medium mb-3">
+        <p className="font-sans text-xs uppercase tracking-[0.35em] text-burgundy font-medium mb-3">
           Conferma di Presenza
         </p>
         <h2 className="font-serif text-3xl sm:text-5xl text-espresso font-normal">RSVP e Partecipazione</h2>

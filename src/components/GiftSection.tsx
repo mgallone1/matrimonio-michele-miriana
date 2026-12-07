@@ -34,7 +34,7 @@ export const GiftSection: React.FC = () => {
   };
 
   return (
-    <section id="gift" className="pt-6 sm:pt-8 pb-8 px-4 max-w-3xl mx-auto scroll-mt-10 bg-white">
+    <section id="gift" className="pt-phi-5 sm:pt-phi-6 pb-phi-5 px-4 max-w-3xl mx-auto scroll-mt-10 bg-white">
       <div className="text-center mb-2 sm:mb-4">
         <p className="font-sans text-base sm:text-xl uppercase tracking-[0.3em] text-burgundy font-medium mb-6">
           Un Pensiero per il Nostro Futuro
