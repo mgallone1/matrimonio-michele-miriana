@@ -105,6 +105,26 @@ export async function getAllRsvps(): Promise<RsvpSubmission[]> {
   }));
 }
 
+export async function deleteRsvp(id: string): Promise<void> {
+  if (supabase) {
+    const { data, error } = await supabase.from('rsvp_submissions').delete().eq('id', id).select('id');
+    if (error) throw new Error(error.message);
+    // Senza il permesso di cancellazione nel database la richiesta non da errore ma non toglie nulla
+    if (!data || data.length === 0) {
+      throw new Error('Cancellazione non consentita dal database: serve la policy "Admin: cancellazione RSVP".');
+    }
+  }
+  try {
+    const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (raw) {
+      const list = (JSON.parse(raw) as RsvpSubmission[]).filter((r) => r.id !== id);
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+    }
+  } catch {
+    /* backup locale non disponibile */
+  }
+}
+
 export function getLocalRsvps(): RsvpSubmission[] {
   try {
     const raw = localStorage.getItem(LOCAL_STORAGE_KEY);

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { X, Utensils, Download, Lock, RefreshCw, CreditCard, Users, Check } from 'lucide-react';
+import { X, Utensils, Download, Lock, RefreshCw, CreditCard, Users, Check, Trash2 } from 'lucide-react';
 import { RsvpSubmission } from '../types/wedding';
-import { getAllRsvps, adminSignIn, adminSignOut, hasAdminSession, isSupabaseConfigured } from '../lib/supabase';
+import { getAllRsvps, deleteRsvp, adminSignIn, adminSignOut, hasAdminSession, isSupabaseConfigured } from '../lib/supabase';
 import { getBankSettings, saveBankSettings, BankSettings } from '../lib/bankSettings';
 
 interface AdminModalProps {
@@ -23,6 +23,16 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
   // Gestione stato dati bancari
   const [bankFormData, setBankFormData] = useState<BankSettings>(getBankSettings);
   const [bankSaved, setBankSaved] = useState(false);
+
+  const handleDelete = async (id: string, name: string) => {
+    if (!window.confirm(`Eliminare la risposta di ${name}? L'operazione non si può annullare.`)) return;
+    try {
+      await deleteRsvp(id);
+      setRsvps((prev) => prev.filter((r) => r.id !== id));
+    } catch (err) {
+      window.alert(err instanceof Error ? err.message : 'Impossibile eliminare la risposta.');
+    }
+  };
 
   const loadData = async () => {
     setIsLoading(true);
@@ -472,13 +482,24 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                           )}
                         </div>
 
-                        <div className="text-right text-[11px] text-espresso/50 shrink-0 font-sans">
-                          {new Date(item.createdAt).toLocaleDateString('it-IT', {
-                            day: '2-digit',
-                            month: 'short',
-                            hour: '2-digit',
-                            minute: '2-digit',
-                          })}
+                        <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 text-[11px] text-espresso/50 font-sans">
+                          <span>
+                            {new Date(item.createdAt).toLocaleDateString('it-IT', {
+                              day: '2-digit',
+                              month: 'short',
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(item.id, item.fullName)}
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-burgundy/40 text-burgundy hover:bg-burgundy/5 text-xs"
+                            aria-label={`Elimina la risposta di ${item.fullName}`}
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            Elimina
+                          </button>
                         </div>
                       </div>
                     ))}

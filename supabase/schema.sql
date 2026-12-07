@@ -28,6 +28,11 @@ create policy "Admin: lettura RSVP"
   on public.rsvp_submissions for select to authenticated
   using ((auth.jwt() ->> 'email') = 'm.gallone1@gmail.com');
 
+-- Solo l'account admin autorizzato può eliminare una risposta
+create policy "Admin: cancellazione RSVP"
+  on public.rsvp_submissions for delete to authenticated
+  using ((auth.jwt() ->> 'email') = 'm.gallone1@gmail.com');
+
 -- Indici per performance
 create index if not exists idx_rsvp_created_at on public.rsvp_submissions (created_at desc);
 create index if not exists idx_rsvp_attendance on public.rsvp_submissions (attendance);
