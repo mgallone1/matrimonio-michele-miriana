@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ExternalLink, Navigation, MapPin } from 'lucide-react';
 
 interface Photo {
@@ -22,14 +22,14 @@ const PHOTOS: Record<'casale' | 'giardino' | 'portico' | 'sala', Photo> = {
     name: 'giardino',
     title: 'Il Giardino',
     caption: 'Edera, luci sospese e tavoli all’aperto',
-    position: 'center 50%',
+    position: 'center 85%',
     alt: 'Un angolo del giardino con tavolo e sedie bianche davanti al casale coperto di edera',
   },
   portico: {
     name: 'portico',
     title: 'Il Portico',
-    caption: 'Pietra, luci sospese e cipressi',
-    position: 'center 62%',
+    caption: 'Pietra, luci sospese e verde tutt’intorno',
+    position: 'center 76%',
     alt: 'Il portico con il pavimento in pietra, le luci sospese e i cipressi',
   },
   sala: {
@@ -41,26 +41,12 @@ const PHOTOS: Record<'casale' | 'giardino' | 'portico' | 'sala', Photo> = {
   },
 };
 
-const PhotoTile: React.FC<{ photo: Photo; className?: string }> = ({ photo, className = '' }) => (
-  <figure className={`relative overflow-hidden rounded-3xl bg-champagne/20 shadow-sm ${className}`}>
-    <picture>
-      <source srcSet={`./images/tenuta/${photo.name}.webp`} type="image/webp" />
-      <img
-        src={`./images/tenuta/${photo.name}.jpg`}
-        alt={photo.alt}
-        className="absolute inset-0 w-full h-full object-cover"
-        style={{ objectPosition: photo.position }}
-        loading="lazy"
-      />
-    </picture>
-    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 via-black/25 to-transparent px-5 pt-12 pb-4 sm:px-6 sm:pb-5 text-white">
-      <span className="block font-serif italic text-xl sm:text-2xl font-normal leading-tight">{photo.title}</span>
-      <span className="block font-sans text-xs text-white/90 mt-1">{photo.caption}</span>
-    </figcaption>
-  </figure>
-);
+const PHOTO_LIST: Photo[] = [PHOTOS.casale, PHOTOS.giardino, PHOTOS.portico, PHOTOS.sala];
 
 export const LocationSection: React.FC = () => {
+  const [activePhoto, setActivePhoto] = useState<number>(0);
+  const current = PHOTO_LIST[activePhoto];
+
   const fullAddress = 'Via Provinciale, 19, 84044 Matinella di Albanella SA';
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Via Provinciale, 19, Matinella, 84044 Albanella SA')}`;
 
@@ -79,15 +65,54 @@ export const LocationSection: React.FC = () => {
         </p>
       </div>
 
-      {/* Mosaico fotografico in proporzione aurea (61,8% / 38,2%) */}
-      <div className="space-y-3 sm:space-y-4 mb-14 sm:mb-16">
-        <div className="grid grid-cols-1 md:grid-cols-[1.618fr_1fr] gap-3 sm:gap-4">
-          <PhotoTile photo={PHOTOS.casale} className="aspect-[3/2] md:aspect-auto md:min-h-[24rem]" />
-          <PhotoTile photo={PHOTOS.giardino} className="aspect-[4/3] md:aspect-auto md:min-h-[24rem]" />
+      {/* Galleria con foto grande e miniature selezionabili */}
+      <div className="mb-14 sm:mb-16">
+        <div className="relative rounded-3xl overflow-hidden aspect-[16/10] sm:aspect-[21/9] mb-4 bg-espresso/5 shadow-sm">
+          <picture>
+            <source srcSet={`./images/tenuta/${current.name}.webp`} type="image/webp" />
+            <img
+              key={current.name}
+              src={`./images/tenuta/${current.name}.jpg`}
+              alt={current.alt}
+              className="absolute inset-0 w-full h-full object-cover transition-all duration-500"
+              style={{ objectPosition: current.position }}
+            />
+          </picture>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-6 sm:p-8">
+            <div className="text-white">
+              <h3 className="font-serif text-2xl sm:text-3xl font-normal drop-shadow-sm">{current.title}</h3>
+              <p className="text-xs sm:text-sm text-white/90 font-sans mt-1">{current.caption}</p>
+            </div>
+          </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.618fr] gap-3 sm:gap-4">
-          <PhotoTile photo={PHOTOS.portico} className="aspect-[4/3] md:aspect-auto md:min-h-[20rem]" />
-          <PhotoTile photo={PHOTOS.sala} className="aspect-[3/2] md:aspect-auto md:min-h-[20rem]" />
+
+        <div className="grid grid-cols-4 gap-2 sm:gap-4">
+          {PHOTO_LIST.map((photo, idx) => (
+            <button
+              key={photo.name}
+              type="button"
+              onClick={() => setActivePhoto(idx)}
+              aria-label={photo.title}
+              aria-pressed={activePhoto === idx}
+              className={`relative rounded-xl overflow-hidden aspect-[4/3] border-2 transition-all duration-200 ${
+                activePhoto === idx
+                  ? 'border-burgundy ring-2 ring-burgundy/25 scale-95'
+                  : 'border-transparent opacity-75 hover:opacity-100'
+              }`}
+              title={photo.title}
+            >
+              <picture>
+                <source srcSet={`./images/tenuta/${photo.name}.webp`} type="image/webp" />
+                <img
+                  src={`./images/tenuta/${photo.name}.jpg`}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover"
+                  style={{ objectPosition: photo.position }}
+                  loading="lazy"
+                />
+              </picture>
+            </button>
+          ))}
         </div>
       </div>
 
