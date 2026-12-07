@@ -196,7 +196,7 @@ export const RsvpForm: React.FC = () => {
 
   return (
     <section id="rsvp" className="pt-phi-5 sm:pt-phi-6 pb-phi-5 px-4 max-w-3xl mx-auto scroll-mt-10 bg-white">
-      <div className="text-center mb-12">
+      <div className="text-center mb-phi-4">
         <p className="font-sans text-xs uppercase tracking-[0.35em] text-burgundy font-medium mb-3">
           Conferma di Presenza
         </p>
@@ -205,6 +205,13 @@ export const RsvpForm: React.FC = () => {
           Gradita gentile conferma entro il 30 Aprile 2027
         </p>
       </div>
+
+      <img
+        src="./images/wedding_day.png?v=1"
+        alt="Wedding day"
+        className="w-full max-w-xs sm:max-w-sm h-auto mx-auto mb-phi-4 select-none pointer-events-none"
+        loading="lazy"
+      />
 
       {/* Solo le due scelte: il resto del modulo si apre in un popup */}
       <div className="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
