@@ -17,8 +17,6 @@ export interface RsvpSubmission {
   companions?: Companion[];
   dietaryNotes: string;
   dietaryTags: string[];
-  songSuggestion?: string;
-  wishesMessage?: string;
   createdAt: string;
 }
 

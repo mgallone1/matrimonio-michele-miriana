@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Utensils, Music, Download, Lock, RefreshCw, CreditCard, Users, Check } from 'lucide-react';
+import { X, Utensils, Download, Lock, RefreshCw, CreditCard, Users, Check } from 'lucide-react';
 import { RsvpSubmission } from '../types/wedding';
 import { getAllRsvps, adminSignIn, adminSignOut, hasAdminSession, isSupabaseConfigured } from '../lib/supabase';
 import { getBankSettings, saveBankSettings, BankSettings } from '../lib/bankSettings';
@@ -100,8 +100,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
       'Telefono',
       'Intolleranze Selezionate',
       'Note Cucina',
-      'Canzone Suggerita',
-      'Messaggio',
     ];
 
     const rows = rsvps.map((r) => [
@@ -114,8 +112,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
       `"${(r.phone || '').replace(/"/g, '""')}"`,
       `"${(r.dietaryTags || []).join(', ')}"`,
       `"${(r.dietaryNotes || '').replace(/"/g, '""')}"`,
-      `"${(r.songSuggestion || '').replace(/"/g, '""')}"`,
-      `"${(r.wishesMessage || '').replace(/"/g, '""')}"`,
     ]);
 
     const csvContent =
@@ -472,19 +468,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                             <p className="text-xs text-burgundy mt-1 font-sans">
                               <strong>Note Cucina:</strong> {item.dietaryTags?.join(', ')}{' '}
                               {item.dietaryNotes ? `(${item.dietaryNotes})` : ''}
-                            </p>
-                          )}
-
-                          {item.songSuggestion && (
-                            <p className="text-xs text-sage mt-1 flex items-center gap-1 font-sans">
-                              <Music className="w-3 h-3" />
-                              <span>Canzone: {item.songSuggestion}</span>
-                            </p>
-                          )}
-
-                          {item.wishesMessage && (
-                            <p className="text-xs italic text-espresso/70 mt-1 bg-paper-subtle p-2 rounded-lg font-serif">
-                              «{item.wishesMessage}»
                             </p>
                           )}
                         </div>

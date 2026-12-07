@@ -44,8 +44,6 @@ export async function saveRsvp(submission: RsvpSubmission): Promise<{ success: b
           children_count: submissionWithId.childrenCount,
           dietary_notes: submissionWithId.dietaryNotes,
           dietary_tags: submissionWithId.dietaryTags,
-          song_suggestion: submissionWithId.songSuggestion || null,
-          wishes_message: submissionWithId.wishesMessage || null,
           companions: submissionWithId.companions || null,
           created_at: submissionWithId.createdAt
         }
@@ -102,8 +100,6 @@ export async function getAllRsvps(): Promise<RsvpSubmission[]> {
     childrenCount: item.children_count,
     dietaryNotes: item.dietary_notes,
     dietaryTags: item.dietary_tags || [],
-    songSuggestion: item.song_suggestion,
-    wishesMessage: item.wishes_message,
     companions: item.companions || [],
     createdAt: item.created_at
   }));
