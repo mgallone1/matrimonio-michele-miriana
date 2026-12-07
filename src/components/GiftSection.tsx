@@ -35,13 +35,17 @@ export const GiftSection: React.FC = () => {
 
   return (
     <section id="gift" className="pt-8 sm:pt-10 pb-20 px-4 max-w-3xl mx-auto scroll-mt-10 bg-white">
-      <div className="text-center mb-12">
-        <p className="font-sans text-xs uppercase tracking-[0.35em] text-sage font-medium mb-3">
+      <div className="text-center mb-2 sm:mb-4">
+        <p className="font-sans text-xs uppercase tracking-[0.35em] text-burgundy font-medium mb-5">
           Un Pensiero per il Nostro Futuro
         </p>
-        <h2 className="font-serif text-3xl sm:text-5xl text-[#1a1a1a] font-normal">
-          Lista Nozze e Luna di Miele
-        </h2>
+        <h2 className="sr-only">Lista Nozze e Luna di Miele</h2>
+        <img
+          src="./images/busta_cuore.png?v=1"
+          alt="Busta con un cuore"
+          className="w-28 sm:w-36 h-auto mx-auto select-none pointer-events-none"
+          loading="lazy"
+        />
       </div>
 
       <div className="py-6 sm:py-10 text-center relative overflow-hidden">
