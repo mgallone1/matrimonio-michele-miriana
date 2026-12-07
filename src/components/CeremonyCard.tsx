@@ -80,7 +80,7 @@ export const CeremonyCard: React.FC = () => {
                         Tenuta Tana di Volpe
                       </strong>
                       <span className="text-xs sm:text-sm text-[#555555] font-sans block leading-relaxed mt-0.5">
-                        Via Provinciale, 19 • Matinella di Albanella (SA)
+                        Via Provinciale, 19 • Albanella (SA)
                       </span>
                     </div>
                   </div>

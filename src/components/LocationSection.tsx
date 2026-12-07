@@ -54,7 +54,7 @@ export const LocationSection: React.FC = () => {
   const [activePhoto, setActivePhoto] = useState<number>(0);
   const current = PHOTO_LIST[activePhoto];
 
-  const fullAddress = 'Via Provinciale, 19, 84044 Matinella di Albanella SA';
+  const fullAddress = 'Via Provinciale, 19, 84044 Albanella SA';
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Via Provinciale, 19, Matinella, 84044 Albanella SA')}`;
 
   return (
@@ -153,7 +153,7 @@ export const LocationSection: React.FC = () => {
       {/* Mappa a larghezza piena, centrata sotto il testo */}
       <div className="mt-10 sm:mt-12 rounded-3xl overflow-hidden bg-white relative shadow-sm aspect-[4/3] sm:aspect-[1.618/1]">
         <iframe
-          title="Mappa Posizione Esatta: Via Provinciale 19, Matinella di Albanella"
+          title="Mappa Posizione Esatta: Via Provinciale 19, Albanella"
           src="https://maps.google.com/maps?q=Via%20Provinciale%2C%2019%2C%20Matinella%2C%2084044%20Albanella%20SA&t=&z=16&ie=UTF8&iwloc=&output=embed"
           width="100%"
           height="100%"
@@ -164,7 +164,7 @@ export const LocationSection: React.FC = () => {
         />
         <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm border border-champagne py-1.5 px-3 rounded-full shadow-md flex items-center gap-1.5 text-xs font-sans font-medium text-espresso pointer-events-none">
           <MapPin className="w-3.5 h-3.5 text-burgundy" />
-          <span>Via Provinciale 19, Matinella (SA)</span>
+          <span>Via Provinciale 19, Albanella (SA)</span>
         </div>
       </div>
     </section>
