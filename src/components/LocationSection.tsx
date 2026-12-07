@@ -10,13 +10,20 @@ interface Photo {
 }
 
 // Foto della tenuta: didascalie coerenti con quanto descritto da Tenuta Tana di Volpe
-const PHOTOS: Record<'casale' | 'giardino' | 'portico' | 'sala', Photo> = {
+const PHOTOS: Record<'casale' | 'cappella' | 'giardino' | 'portico' | 'sala', Photo> = {
   casale: {
     name: 'casale',
     title: 'Il Casale',
     caption: 'L’antica residenza estiva, avvolta dall’edera',
     position: 'center 55%',
     alt: 'Il casale ricoperto di edera con il prato e le luci del giardino',
+  },
+  cappella: {
+    name: 'cappella',
+    title: 'La Cappella',
+    caption: 'La cappella gentilizia avvolta dalle bouganville, tra palme e cipressi',
+    position: 'center 52%',
+    alt: 'La cappella gentilizia coperta di bouganville con una palma, il casale ricoperto di edera e i cipressi',
   },
   giardino: {
     name: 'giardino',
@@ -41,7 +48,7 @@ const PHOTOS: Record<'casale' | 'giardino' | 'portico' | 'sala', Photo> = {
   },
 };
 
-const PHOTO_LIST: Photo[] = [PHOTOS.casale, PHOTOS.giardino, PHOTOS.portico, PHOTOS.sala];
+const PHOTO_LIST: Photo[] = [PHOTOS.casale, PHOTOS.cappella, PHOTOS.giardino, PHOTOS.portico, PHOTOS.sala];
 
 export const LocationSection: React.FC = () => {
   const [activePhoto, setActivePhoto] = useState<number>(0);
@@ -56,13 +63,9 @@ export const LocationSection: React.FC = () => {
         <p className="font-sans text-xs uppercase tracking-[0.35em] text-sage font-medium mb-2">
           La Cornice delle Nozze
         </p>
-        <h2 className="font-serif text-3xl sm:text-5xl text-[#1a1a1a] font-normal">
+        <h2 className="font-serif italic text-3xl sm:text-5xl text-[#1a1a1a] font-normal">
           Tenuta Tana di Volpe
         </h2>
-        <p className="font-sans text-xs uppercase tracking-[0.25em] text-sage font-medium mt-2 flex items-center justify-center gap-1.5">
-          <MapPin className="w-3.5 h-3.5 text-burgundy" />
-          <span>Via Provinciale, 19 • Matinella di Albanella (SA)</span>
-        </p>
       </div>
 
       {/* Galleria con foto grande e miniature selezionabili */}
@@ -86,7 +89,7 @@ export const LocationSection: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-4 gap-2 sm:gap-4">
+        <div className="grid grid-cols-5 gap-2 sm:gap-4">
           {PHOTO_LIST.map((photo, idx) => (
             <button
               key={photo.name}
@@ -122,15 +125,7 @@ export const LocationSection: React.FC = () => {
           Dove Ci Troviamo
         </p>
 
-        <h4 className="font-serif italic text-3xl sm:text-4xl font-normal text-[#1a1a1a] mb-3">
-          Tenuta Tana di Volpe
-        </h4>
-
-        <p className="font-sans text-sm font-semibold text-[#1a1a1a] mb-4">{fullAddress}</p>
-
-        <p className="text-[#444444] text-base leading-relaxed mb-8 font-serif max-w-xl mx-auto">
-          La tenuta è situata nella frazione Matinella di Albanella, facilmente raggiungibile a 15 minuti dagli scavi di Paestum e dalla costa.
-        </p>
+        <p className="font-sans text-sm font-semibold text-[#1a1a1a] mb-8">{fullAddress}</p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 text-xs text-[#555555] font-sans border-y border-champagne/40 py-6 mb-8 text-center">
           <p className="leading-relaxed">
