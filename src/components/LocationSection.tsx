@@ -10,7 +10,7 @@ interface Photo {
 }
 
 // Foto della tenuta: didascalie coerenti con quanto descritto da Tenuta Tana di Volpe
-const PHOTOS: Record<'casale' | 'viale' | 'fiori' | 'sala' | 'parco', Photo> = {
+const PHOTOS: Record<'casale' | 'giardino' | 'portico' | 'sala', Photo> = {
   casale: {
     name: 'casale',
     title: 'Il Casale',
@@ -18,19 +18,19 @@ const PHOTOS: Record<'casale' | 'viale' | 'fiori' | 'sala' | 'parco', Photo> = {
     position: 'center 55%',
     alt: 'Il casale ricoperto di edera con il prato e le luci del giardino',
   },
-  viale: {
-    name: 'viale',
-    title: 'Il Viale',
-    caption: 'Il lungo viale alberato verso il cuore della tenuta',
-    position: 'center 55%',
-    alt: 'Il viale alberato tra i cipressi',
+  giardino: {
+    name: 'giardino',
+    title: 'Il Giardino',
+    caption: 'Edera, luci sospese e tavoli all’aperto',
+    position: 'center 50%',
+    alt: 'Un angolo del giardino con tavolo e sedie bianche davanti al casale coperto di edera',
   },
-  fiori: {
-    name: 'fiori',
-    title: 'Gli Angoli Fioriti',
-    caption: 'Rose e rampicanti in ogni angolo dei giardini',
-    position: 'center 45%',
-    alt: 'Un arco di pietra avvolto da fiori rampicanti',
+  portico: {
+    name: 'portico',
+    title: 'Il Portico',
+    caption: 'Pietra, luci sospese e cipressi',
+    position: 'center 62%',
+    alt: 'Il portico con il pavimento in pietra, le luci sospese e i cipressi',
   },
   sala: {
     name: 'sala',
@@ -38,13 +38,6 @@ const PHOTOS: Record<'casale' | 'viale' | 'fiori' | 'sala' | 'parco', Photo> = {
     caption: 'Travi a vista e pavimento in travertino locale',
     position: 'center 50%',
     alt: 'La sala del casale con le travi a vista',
-  },
-  parco: {
-    name: 'parco',
-    title: 'Il Parco',
-    caption: 'Oltre quaranta ettari di verde, tra prati all’inglese e cipressi',
-    position: 'center 70%',
-    alt: 'Il parco con i cipressi e la piscina',
   },
 };
 
@@ -89,15 +82,12 @@ export const LocationSection: React.FC = () => {
       {/* Mosaico fotografico in proporzione aurea (61,8% / 38,2%) */}
       <div className="space-y-3 sm:space-y-4 mb-14 sm:mb-16">
         <div className="grid grid-cols-1 md:grid-cols-[1.618fr_1fr] gap-3 sm:gap-4">
-          <PhotoTile photo={PHOTOS.casale} className="aspect-[3/2] md:aspect-auto md:min-h-[26rem]" />
-          <div className="grid grid-cols-1 gap-3 sm:gap-4">
-            <PhotoTile photo={PHOTOS.viale} className="aspect-[4/3] md:aspect-auto md:min-h-[12.5rem]" />
-            <PhotoTile photo={PHOTOS.fiori} className="aspect-[4/3] md:aspect-auto md:min-h-[12.5rem]" />
-          </div>
+          <PhotoTile photo={PHOTOS.casale} className="aspect-[3/2] md:aspect-auto md:min-h-[24rem]" />
+          <PhotoTile photo={PHOTOS.giardino} className="aspect-[4/3] md:aspect-auto md:min-h-[24rem]" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-[1fr_1.618fr] gap-3 sm:gap-4">
-          <PhotoTile photo={PHOTOS.sala} className="aspect-[4/3] md:aspect-auto md:min-h-[16rem]" />
-          <PhotoTile photo={PHOTOS.parco} className="aspect-[3/2] md:aspect-auto md:min-h-[16rem]" />
+          <PhotoTile photo={PHOTOS.portico} className="aspect-[4/3] md:aspect-auto md:min-h-[20rem]" />
+          <PhotoTile photo={PHOTOS.sala} className="aspect-[3/2] md:aspect-auto md:min-h-[20rem]" />
         </div>
       </div>
 
