@@ -144,7 +144,7 @@ export const FaqSection: React.FC = () => {
           </p>
 
           <img
-            src="./images/mappa_cuore.png?v=1"
+            src="./images/mappa_cuore.png?v=2"
             alt=""
             aria-hidden="true"
             className="w-28 sm:w-36 h-auto mx-auto mt-8"
