@@ -207,19 +207,18 @@ export const App: React.FC = () => {
         </main>
 
         {/* Footer con il Simbolo Tatuaggio */}
-        <footer className="bg-white pb-16 px-4 text-center">
-          <div className="max-w-2xl mx-auto mb-12">
-            <picture>
-              <source srcSet="./images/coppia.webp" type="image/webp" />
-              <img
-                src="./images/coppia.jpg"
-                alt="Michele e Miriana"
-                loading="lazy"
-                className="w-full aspect-[1.618/1] object-cover rounded-2xl"
-                style={{ objectPosition: 'center 40%' }}
-              />
-            </picture>
-          </div>
+        <footer className="bg-white pb-16 text-center">
+          <picture>
+            <source srcSet="./images/coppia.webp" type="image/webp" />
+            <img
+              src="./images/coppia.jpg"
+              alt="Michele e Miriana"
+              loading="lazy"
+              className="w-full aspect-[1.618/1] sm:aspect-[2.4/1] object-cover"
+              style={{ objectPosition: 'center 40%' }}
+            />
+          </picture>
+          <div className="px-4 pt-12">
           <div className="max-w-xl mx-auto">
             <div className="flex justify-center mb-5">
               <TattooHeart className="w-12 h-12 text-burgundy/80" />
@@ -244,6 +243,7 @@ export const App: React.FC = () => {
                 <span>Area Sposi</span>
               </button>
             </div>
+          </div>
           </div>
         </footer>
 

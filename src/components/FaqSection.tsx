@@ -123,6 +123,13 @@ export const FaqSection: React.FC = () => {
             <span>Dove Soggiornare</span>
           </div>
 
+          <img
+            src="./images/mappa_cuore.png?v=2"
+            alt=""
+            aria-hidden="true"
+            className="w-28 sm:w-36 h-auto mx-auto"
+          />
+
           <p className="text-xs text-[#444444] font-sans leading-relaxed max-w-xl mx-auto">
             Per chi desidera pernottare nei dintorni della tenuta, ecco alcune zone consigliate nelle immediate vicinanze:
           </p>
@@ -142,13 +149,6 @@ export const FaqSection: React.FC = () => {
           <p className="text-[0.6875rem] text-[#666666] font-sans pt-3">
             Per suggerimenti personalizzati o supporto con le prenotazioni, scriveteci nel modulo RSVP.
           </p>
-
-          <img
-            src="./images/mappa_cuore.png?v=2"
-            alt=""
-            aria-hidden="true"
-            className="w-28 sm:w-36 h-auto mx-auto mt-8"
-          />
         </div>
       </div>
     </section>
